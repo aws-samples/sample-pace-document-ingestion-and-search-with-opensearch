@@ -1,6 +1,6 @@
 boto3==1.34.65
 opensearch-py==2.4.2
-requests==2.32.3
+requests==2.32.4
 requests-aws4auth==1.2.3
 langchain-community==0.3.18
 tiktoken==0.6.0
