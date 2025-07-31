@@ -1,0 +1,1040 @@
+{
+  "schema": 1,
+  "applicationInfo": {
+    "name": "gsopensearch",
+    "description": "**Important**: This prototype is **not** a production grade system, and this threat model is not comprehensive or complete. This document does not list all possible threats, and where threats do have mapped mitigations - these mitigations are not deemed to be complete.\n\nConsider this as a starting point for your own diligence and threat modeling as part of your path-to-production."
+  },
+  "architecture": {
+    "description": ""
+  },
+  "dataflow": {
+    "image": "",
+    "description": "**Note:** A data flow diagram has not been captured at this stage. You should consider creating a data-flow diagram as part of your path to production."
+  },
+  "assumptions": [],
+  "mitigations": [
+    {
+      "id": "9901b80d-0db7-4554-9dee-b6aa5454b1e3",
+      "numericId": 1,
+      "displayOrder": 1,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "11 of 23 Resources Compliant.\n\n__Suppression Reasons__:\n* No authorization needed on API. We added UI authorization with OpenSearch and Cognito."
+        }
+      ],
+      "tags": [
+        "API Gateway"
+      ],
+      "content": "cdk-nag rule: APIGWAuthorization"
+    },
+    {
+      "id": "679b9bd9-fd4c-4e23-8f5f-18355483faba",
+      "numericId": 2,
+      "displayOrder": 2,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "0 of 1 Resources Compliant.\n\n__Suppression Reasons__:\n* This CloudFront distribution is configured to use TLS v1.2 or higher as per security policy requirements."
+        }
+      ],
+      "tags": [
+        "CloudFront"
+      ],
+      "content": "cdk-nag rule: CloudFrontDistributionHttpsViewerNoOutdatedSSL"
+    },
+    {
+      "id": "89a72e46-d073-4207-bd5a-23636c9a29e6",
+      "numericId": 3,
+      "displayOrder": 3,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "CloudFront"
+      ],
+      "content": "cdk-nag rule: CloudFrontDistributionNoOutdatedSSL"
+    },
+    {
+      "id": "41220750-87bd-4c85-94f1-999746809166",
+      "numericId": 4,
+      "displayOrder": 4,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "CloudFront"
+      ],
+      "content": "cdk-nag rule: CloudFrontDistributionS3OriginAccessIdentity"
+    },
+    {
+      "id": "93a7595c-d3b1-4460-a945-734905c19414",
+      "numericId": 5,
+      "displayOrder": 5,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "CloudFront"
+      ],
+      "content": "cdk-nag rule: CloudFrontDistributionWAFIntegration"
+    },
+    {
+      "id": "b4019a73-d194-48ee-957c-50300e7b4f39",
+      "numericId": 6,
+      "displayOrder": 6,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "Cognito"
+      ],
+      "content": "cdk-nag rule: CognitoUserPoolAdvancedSecurityModeEnforced"
+    },
+    {
+      "id": "889e8015-010f-4af9-995b-f65e15e9492a",
+      "numericId": 7,
+      "displayOrder": 7,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "0 of 1 Resources Compliant.\n\n__Suppression Reasons__:\n* This is a POC, there is not need for MFA"
+        }
+      ],
+      "tags": [
+        "Cognito"
+      ],
+      "content": "cdk-nag rule: CognitoUserPoolMFA"
+    },
+    {
+      "id": "aec2e7cc-4c4a-4477-9f08-2dfab6d6f04a",
+      "numericId": 8,
+      "displayOrder": 8,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "0 of 1 Resources Compliant.\n\n__Suppression Reasons__:\n* It will be disabled when Opensearch configurations allow unathenticated identities"
+        }
+      ],
+      "tags": [
+        "Cognito"
+      ],
+      "content": "cdk-nag rule: CognitoUserPoolNoUnauthenticatedLogins"
+    },
+    {
+      "id": "a38a6f2c-709e-4d84-92dc-469d3177cc9a",
+      "numericId": 9,
+      "displayOrder": 9,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "Cognito"
+      ],
+      "content": "cdk-nag rule: CognitoUserPoolStrongPasswordPolicy"
+    },
+    {
+      "id": "7a5dd7f5-9fb9-4a91-a42a-347d1582a878",
+      "numericId": 10,
+      "displayOrder": 10,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "EC2",
+        "EBS"
+      ],
+      "content": "cdk-nag rule: EC2EBSVolumeEncrypted"
+    },
+    {
+      "id": "0edef48e-478a-4354-afba-04cbd8a678af",
+      "numericId": 11,
+      "displayOrder": 11,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "6 of 6 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "EC2",
+        "VPC"
+      ],
+      "content": "cdk-nag rule: EC2RestrictedInbound"
+    },
+    {
+      "id": "a3adc4bc-12e6-4e51-9a3b-f70173626aed",
+      "numericId": 12,
+      "displayOrder": 12,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "4 of 4 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "EC2",
+        "VPC"
+      ],
+      "content": "cdk-nag rule: EC2SecurityGroupDescription"
+    },
+    {
+      "id": "da85ab97-eb06-4c15-9782-5a7a1924c7d4",
+      "numericId": 13,
+      "displayOrder": 13,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "10 of 16 Resources Compliant.\n\n__Suppression Reasons__:\n* We are using Managed Policies for code simplicity.\n* There's no direct IAM Role being created in this stack. However, underlying construct might be deploying a lambda for resource provisioning\n* Bucket notifications handler uses AWS managed policy for Lambda execution which is acceptable for this use case\n* Managed Policies are use for code simplicity\n* Custom Resource uses AWS managed policy for Lambda execution which is acceptable for this use case"
+        }
+      ],
+      "tags": [
+        "IAM"
+      ],
+      "content": "cdk-nag rule: IAMNoManagedPolicies"
+    },
+    {
+      "id": "ca417660-79a6-4725-b498-7406ffc8a9f5",
+      "numericId": 14,
+      "displayOrder": 14,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "12 of 93 Resources Compliant.\n\n__Suppression Reasons__:\n* Opensearch has only access to the resources in the region in this account\n* It has only access to the resources into this account in this region.\n* There's no direct IAM Role being created in this stack. However, underlying construct might be deploying a lambda for resource provisioning\n* Built-in CDK Bucket Deployment permissions required for deployment operations\n* ECR do not have ARN enabled, so wildcard is needed.\n* Resource is created by CDK, and it is authorizing connection to any bucket\n* 1. Xray does not have specific ARNs\n* Wildcard is use for Opensearch for code simplicity, otherwise it will be a long list of actions. Nginx needs full access to OS. Also, actions are restrained to the domain being created by the stack.\n* Log group name not know until after creation, therefore there is a need for  wildcard\n* Policy is being created by CDK and it is limited to specific actions with KMS such as Describe and List\n* Wildc..."
+        }
+      ],
+      "tags": [
+        "IAM"
+      ],
+      "content": "cdk-nag rule: IAMNoWildcardPermissions"
+    },
+    {
+      "id": "9cd8dfd8-8f1f-4697-aa2d-17378c3eb587",
+      "numericId": 15,
+      "displayOrder": 15,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "2 of 2 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "KMS"
+      ],
+      "content": "cdk-nag rule: KMSBackingKeyRotationEnabled"
+    },
+    {
+      "id": "fcd9742a-30eb-4303-97e7-206e4a1f63fd",
+      "numericId": 16,
+      "displayOrder": 16,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "2 of 17 Resources Compliant.\n\n__Suppression Reasons__:\n* There's no direct Lambda being deployed as part of the stack. However, underlying construct might be deploying a lambda for resource provisioning\n* Lambda needs to use Python 3.11 because some libraries do not run in the latest version yet\n* Lambda needs to run in Python 3.11 since some of the libraries are not available for 3.12 yet"
+        }
+      ],
+      "tags": [
+        "Lambda"
+      ],
+      "content": "cdk-nag rule: LambdaLatestVersion"
+    },
+    {
+      "id": "6288512e-5ebc-433e-bef5-a3f038119b69",
+      "numericId": 17,
+      "displayOrder": 17,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "0 of 1 Resources Compliant.\n\n__Suppression Reasons__:\n* OpenSearch configurations have been checked against customer guardrails and they are alligned."
+        }
+      ],
+      "tags": [
+        "OpenSearch"
+      ],
+      "content": "cdk-nag rule: OpenSearchAllowlistedIPs"
+    },
+    {
+      "id": "28b7cc4b-21f3-4155-a4e3-4f3dcb5e9117",
+      "numericId": 18,
+      "displayOrder": 18,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "OpenSearch"
+      ],
+      "content": "cdk-nag rule: OpenSearchEncryptedAtRest"
+    },
+    {
+      "id": "972fb272-b77f-4f32-95f0-bb47023d3770",
+      "numericId": 19,
+      "displayOrder": 19,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "OpenSearch"
+      ],
+      "content": "cdk-nag rule: OpenSearchInVPCOnly"
+    },
+    {
+      "id": "68089d75-7a9f-4a48-b742-95dde35b069a",
+      "numericId": 20,
+      "displayOrder": 20,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "1 of 1 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "OpenSearch"
+      ],
+      "content": "cdk-nag rule: OpenSearchNodeToNodeEncryption"
+    },
+    {
+      "id": "e1239e2d-9267-4608-ab0d-09d4eab63d7d",
+      "numericId": 21,
+      "displayOrder": 21,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "0 of 1 Resources Compliant.\n\n__Suppression Reasons__:\n* OpenSearch configurations have been checked against customer guardrails and they are alligned."
+        }
+      ],
+      "tags": [
+        "OpenSearch"
+      ],
+      "content": "cdk-nag rule: OpenSearchNoUnsignedOrAnonymousAccess"
+    },
+    {
+      "id": "0ae5ca12-88c7-4648-a1e8-28ad585c3336",
+      "numericId": 22,
+      "displayOrder": 22,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "5 of 5 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "S3"
+      ],
+      "content": "cdk-nag rule: S3BucketLevelPublicAccessProhibited"
+    },
+    {
+      "id": "646feb9c-6f18-4307-8a90-8a44b851d176",
+      "numericId": 23,
+      "displayOrder": 23,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "2 of 5 Resources Compliant.\n\n__Suppression Reasons__:\n* Bucket is storing Opensource code, no need of access logs.\n* The S3 bucket doesn't need an access Log bucket since no sensible data is being store"
+        }
+      ],
+      "tags": [
+        "S3"
+      ],
+      "content": "cdk-nag rule: S3BucketLoggingEnabled"
+    },
+    {
+      "id": "b19fd780-64a3-42c6-a0d2-92833af17e40",
+      "numericId": 24,
+      "displayOrder": 24,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "10 of 10 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "S3"
+      ],
+      "content": "cdk-nag rule: S3BucketSSLRequestsOnly"
+    },
+    {
+      "id": "c0f8d761-b616-49d4-b60e-d9d413c91f19",
+      "numericId": 25,
+      "displayOrder": 25,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "5 of 5 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "S3",
+        "CloudFront"
+      ],
+      "content": "cdk-nag rule: S3WebBucketOAIAccess"
+    },
+    {
+      "id": "a1aae9d0-1511-4f93-841e-801e9b47976f",
+      "numericId": 26,
+      "displayOrder": 26,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "2 of 2 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "SQS"
+      ],
+      "content": "cdk-nag rule: SQSQueueSSE"
+    },
+    {
+      "id": "a92c9799-aba4-45f9-a639-8c922d7706d0",
+      "numericId": 27,
+      "displayOrder": 27,
+      "metadata": [
+        {
+          "key": "Comments",
+          "value": "2 of 2 Resources Compliant."
+        }
+      ],
+      "tags": [
+        "SQS"
+      ],
+      "content": "cdk-nag rule: SQSQueueSSLRequestsOnly"
+    }
+  ],
+  "assumptionLinks": [
+    {
+      "type": "Threat",
+      "assumptionId": "889932c4-e357-4a96-8c05-e5a03161f656",
+      "linkedId": "813c3fc1-33bc-4823-9f9c-91b2df1f4030"
+    }
+  ],
+  "mitigationLinks": [
+    {
+      "mitigationId": "9901b80d-0db7-4554-9dee-b6aa5454b1e3",
+      "linkedId": "2d370353-bc79-43a7-8e92-68d0850a13d0"
+    },
+    {
+      "mitigationId": "679b9bd9-fd4c-4e23-8f5f-18355483faba",
+      "linkedId": "8cde9550-4aac-4792-851f-e6ac01b3ae92"
+    },
+    {
+      "mitigationId": "89a72e46-d073-4207-bd5a-23636c9a29e6",
+      "linkedId": "c7d756f0-0576-4644-a9b3-afea5bd52a7c"
+    },
+    {
+      "mitigationId": "41220750-87bd-4c85-94f1-999746809166",
+      "linkedId": "d4378c9b-e680-41c1-8cc2-136e124461dd"
+    },
+    {
+      "mitigationId": "93a7595c-d3b1-4460-a945-734905c19414",
+      "linkedId": "3baec34a-5ed0-459d-90d9-9e5497e29751"
+    },
+    {
+      "mitigationId": "b4019a73-d194-48ee-957c-50300e7b4f39",
+      "linkedId": "3b6b28ec-be93-41c1-b93c-8df4411a821a"
+    },
+    {
+      "mitigationId": "b4019a73-d194-48ee-957c-50300e7b4f39",
+      "linkedId": "36547ec4-c4d6-487d-8fdf-83cb2975473e"
+    },
+    {
+      "mitigationId": "889e8015-010f-4af9-995b-f65e15e9492a",
+      "linkedId": "0837eafd-540f-4a08-a602-a577d6dcdbc0"
+    },
+    {
+      "mitigationId": "aec2e7cc-4c4a-4477-9f08-2dfab6d6f04a",
+      "linkedId": "ae94934d-1eda-4be0-befd-1e5c75cda4e2"
+    },
+    {
+      "mitigationId": "a38a6f2c-709e-4d84-92dc-469d3177cc9a",
+      "linkedId": "eb82eea2-d949-4fd4-b5d2-1516b9c977bb"
+    },
+    {
+      "mitigationId": "7a5dd7f5-9fb9-4a91-a42a-347d1582a878",
+      "linkedId": "9bbb493a-c435-420a-aa35-3fa992064127"
+    },
+    {
+      "mitigationId": "0edef48e-478a-4354-afba-04cbd8a678af",
+      "linkedId": "8c3352e2-b817-4139-9256-81e75ff127f7"
+    },
+    {
+      "mitigationId": "a3adc4bc-12e6-4e51-9a3b-f70173626aed",
+      "linkedId": "310b7a7f-e13c-44a3-bb3a-91ad7bf9ba98"
+    },
+    {
+      "mitigationId": "da85ab97-eb06-4c15-9782-5a7a1924c7d4",
+      "linkedId": "1c62b52e-f3ba-4968-a14d-745691b706f6"
+    },
+    {
+      "mitigationId": "ca417660-79a6-4725-b498-7406ffc8a9f5",
+      "linkedId": "1c62b52e-f3ba-4968-a14d-745691b706f6"
+    },
+    {
+      "mitigationId": "fcd9742a-30eb-4303-97e7-206e4a1f63fd",
+      "linkedId": "5d521ccc-ca9c-4790-b045-0a1e26de9aa0"
+    },
+    {
+      "mitigationId": "6288512e-5ebc-433e-bef5-a3f038119b69",
+      "linkedId": "9aab600f-250b-4b1f-94f5-3bf59db093b9"
+    },
+    {
+      "mitigationId": "28b7cc4b-21f3-4155-a4e3-4f3dcb5e9117",
+      "linkedId": "47e30a3b-8666-47d7-b92f-43510bb87615"
+    },
+    {
+      "mitigationId": "972fb272-b77f-4f32-95f0-bb47023d3770",
+      "linkedId": "9aab600f-250b-4b1f-94f5-3bf59db093b9"
+    },
+    {
+      "mitigationId": "68089d75-7a9f-4a48-b742-95dde35b069a",
+      "linkedId": "89dd20e6-148c-4f23-9f58-28306b3816b6"
+    },
+    {
+      "mitigationId": "e1239e2d-9267-4608-ab0d-09d4eab63d7d",
+      "linkedId": "9aab600f-250b-4b1f-94f5-3bf59db093b9"
+    },
+    {
+      "mitigationId": "0ae5ca12-88c7-4648-a1e8-28ad585c3336",
+      "linkedId": "8c383856-988d-45a4-bc92-5c9aab42aab3"
+    },
+    {
+      "mitigationId": "646feb9c-6f18-4307-8a90-8a44b851d176",
+      "linkedId": "1b240cb7-3557-41e7-9c19-21ebc73ad0ec"
+    },
+    {
+      "mitigationId": "b19fd780-64a3-42c6-a0d2-92833af17e40",
+      "linkedId": "77e519f0-641e-4b99-96a3-db0130381c97"
+    },
+    {
+      "mitigationId": "c0f8d761-b616-49d4-b60e-d9d413c91f19",
+      "linkedId": "cc8b9fcb-dd2a-41ad-a4f1-11e93ae0b031"
+    },
+    {
+      "mitigationId": "a1aae9d0-1511-4f93-841e-801e9b47976f",
+      "linkedId": "49a1ba28-3c57-48a9-a1d2-798b633be2e2"
+    },
+    {
+      "mitigationId": "a92c9799-aba4-45f9-a639-8c922d7706d0",
+      "linkedId": "a3434833-a75f-4c0a-8ef2-fcc776878231"
+    }
+  ],
+  "threats": [
+    {
+      "id": "a3434833-a75f-4c0a-8ef2-fcc776878231",
+      "numericId": 25,
+      "displayOrder": 25,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "T",
+            "I"
+          ]
+        }
+      ],
+      "tags": [
+        "SQS",
+        "MiTM"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is in a person-in-the-middle position between the client and the Amazon SQS endpoint",
+      "threatAction": "view plaintext requests and responses",
+      "threatImpact": "them being able manipulate view or modify the requests or responses",
+      "impactedGoal": [],
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor who is in a person-in-the-middle position between the client and the Amazon SQS endpoint can view plaintext requests and responses, which leads to them being able manipulate view or modify the requests or responses, negatively impacting this prototype"
+    },
+    {
+      "id": "49a1ba28-3c57-48a9-a1d2-798b633be2e2",
+      "numericId": 24,
+      "displayOrder": 24,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "tags": [
+        "SQS",
+        "SSE"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with access to underlying storage used for the SQS (Simple Queue Service) topic",
+      "threatAction": "view or modify the SQS messages",
+      "impactedGoal": [
+        "confidentiality",
+        "integrity"
+      ],
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor with access to underlying storage used for the SQS (Simple Queue Service) topic can view or modify the SQS messages, resulting in reduced confidentiality and/or integrity of this prototype"
+    },
+    {
+      "id": "cc8b9fcb-dd2a-41ad-a4f1-11e93ae0b031",
+      "numericId": 23,
+      "displayOrder": 23,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "I"
+          ]
+        }
+      ],
+      "tags": [
+        "S3",
+        "Network Access"
+      ],
+      "threatSource": "external threat actor",
+      "prerequisites": "who has discovered misconfigured S3 hosted website",
+      "threatAction": "bypass the protections put in place by CloudFront (e.g. geo blocking)",
+      "impactedGoal": [
+        "confidentiality"
+      ],
+      "impactedAssets": [
+        "this prototype's data"
+      ],
+      "statement": "An external threat actor who has discovered misconfigured S3 hosted website can bypass the protections put in place by CloudFront (e.g. geo blocking), resulting in reduced confidentiality of this prototype's data"
+    },
+    {
+      "id": "77e519f0-641e-4b99-96a3-db0130381c97",
+      "numericId": 22,
+      "displayOrder": 22,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "I",
+            "T"
+          ]
+        }
+      ],
+      "tags": [
+        "S3",
+        "MiTM"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is in a person-in-the-middle position between the client and the Amazon S3 bucket endpoint",
+      "threatAction": "view plaintext requests and responses",
+      "threatImpact": "them being able manipulate view or modify the requests or responses",
+      "impactedGoal": [],
+      "impactedAssets": [
+        "this prototype's data"
+      ],
+      "statement": "A threat actor who is in a person-in-the-middle position between the client and the Amazon S3 bucket endpoint can view plaintext requests and responses, which leads to them being able manipulate view or modify the requests or responses, negatively impacting this prototype's data"
+    },
+    {
+      "id": "1b240cb7-3557-41e7-9c19-21ebc73ad0ec",
+      "numericId": 21,
+      "displayOrder": 21,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "R"
+          ]
+        }
+      ],
+      "tags": [
+        "S3",
+        "Repudiation"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is authenticated and authorized",
+      "threatAction": "deny taking a action associated with an Amazon S3 bucket",
+      "threatImpact": "lack of knowledge/proof of who took the action",
+      "impactedGoal": [],
+      "impactedAssets": [],
+      "statement": "A threat actor who is authenticated and authorized can deny taking an action associated with an Amazon S3 bucket, which leads to lack of knowledge/proof of who took the action"
+    },
+    {
+      "id": "8c383856-988d-45a4-bc92-5c9aab42aab3",
+      "numericId": 20,
+      "displayOrder": 20,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "T",
+            "I"
+          ]
+        }
+      ],
+      "tags": [
+        "S3",
+        "Public Access"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who has discovered a S3 bucket configured for public read or write",
+      "threatAction": "read or write data to or from the S3 bucket",
+      "impactedGoal": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "impactedAssets": [
+        "this prototype's data"
+      ],
+      "statement": "A threat actor who has discovered a S3 bucket configured for public read or write can read or write data to or from the S3 bucket, resulting in reduced confidentiality, integrity and/or availability of this prototype's data"
+    },
+    {
+      "id": "89dd20e6-148c-4f23-9f58-28306b3816b6",
+      "numericId": 19,
+      "displayOrder": 19,
+      "tags": [
+        "OpenSearch",
+        "MiTM"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is in a person-in-the-middle position between the OpenSearch nodes",
+      "threatAction": "view plaintext requests and responses",
+      "threatImpact": "them being able manipulate view or modify the requests or responses",
+      "impactedGoal": [],
+      "impactedAssets": [
+        "this prototype's data"
+      ],
+      "statement": "A threat actor who is in a person-in-the-middle position between the OpenSearch nodes can view plaintext requests and responses, which leads to them being able manipulate view or modify the requests or responses, negatively impacting this prototype's data"
+    },
+    {
+      "id": "47e30a3b-8666-47d7-b92f-43510bb87615",
+      "numericId": 18,
+      "displayOrder": 18,
+      "tags": [
+        "OpenSearch",
+        "SSE"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with access to underlying storage used for the OpenSearch cluster",
+      "threatAction": "view the contents of the database",
+      "impactedGoal": [
+        "confidentiality"
+      ],
+      "impactedAssets": [
+        "this prototype's data"
+      ],
+      "statement": "A threat actor with access to underlying storage used for the OpenSearch cluster can view the contents of the database, resulting in reduced confidentiality of this prototype's data"
+    },
+    {
+      "id": "9aab600f-250b-4b1f-94f5-3bf59db093b9",
+      "numericId": 17,
+      "displayOrder": 17,
+      "tags": [
+        "OpenSearch",
+        "Network Access"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with a network path to the OpenSearch domain",
+      "threatAction": "perform reconnaissance and intrusion activities against the exposed attack surface",
+      "threatImpact": "the ability to view or modify data",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor with a network path to the OpenSearch domain can perform reconnaissance and intrusion activities against the exposed attack surface, which leads to the ability to view or modify data, negatively impacting this prototype"
+    },
+    {
+      "id": "5d521ccc-ca9c-4790-b045-0a1e26de9aa0",
+      "numericId": 16,
+      "displayOrder": 16,
+      "tags": [
+        "Lambda",
+        "Vuln Management"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with the ability to invoke or interact with a Lambda function",
+      "threatAction": "take advantage of a disclosed vulnerability within the runtime version used for a non-container based Lambda function",
+      "impactedGoal": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor with the ability to invoke or interact with a Lambda function can take advantage of a disclosed vulnerability within the runtime version used for a non-container based Lambda function, resulting in reduced confidentiality, integrity and/or availability of this prototype"
+    },
+    {
+      "id": "1c62b52e-f3ba-4968-a14d-745691b706f6",
+      "numericId": 15,
+      "displayOrder": 15,
+      "tags": [
+        "IAM"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with access to a valid IAM Principal",
+      "threatAction": "take advantage of unnecessary permissions included in the associated IAM Policy",
+      "threatImpact": "the actor being able to do anything the user can do",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor with access to a valid IAM Principal can take advantage of unnecessary permissions included in the associated IAM Policy, which leads to the actor being able to do anything the user can do, negatively impacting this prototype"
+    },
+    {
+      "id": "310b7a7f-e13c-44a3-bb3a-91ad7bf9ba98",
+      "numericId": 14,
+      "displayOrder": 14,
+      "tags": [
+        "EC2",
+        "VPC"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with established persistence within a host in the VPC",
+      "threatAction": "go unnoticed for a prolonged period due unnecessary Security Groups being kept as their rationale for existence is not clear",
+      "statement": "A threat actor with established persistence within a host in the VPC can go unnoticed for a prolonged period due unnecessary Security Groups being kept as their rationale for existence is not clear"
+    },
+    {
+      "id": "8c3352e2-b817-4139-9256-81e75ff127f7",
+      "numericId": 13,
+      "displayOrder": 13,
+      "tags": [
+        "EC2",
+        "VPC"
+      ],
+      "threatSource": "external threat actor",
+      "threatAction": "discover EC2 instances that have public IP addresses and allow ingress to all internet addresses, or move laterally to non-public EC2 instances",
+      "threatImpact": "reconnaissance and intrusion activities being performed against the exposed attack surface",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "An external threat actor can discover EC2 instances that have public IP addresses and allow ingress to all internet addresses, or move laterally to non-public EC2 instances, which leads to reconnaissance and intrusion activities being performed against the exposed attack surface, negatively impacting this prototype"
+    },
+    {
+      "id": "9bbb493a-c435-420a-aa35-3fa992064127",
+      "numericId": 12,
+      "displayOrder": 12,
+      "tags": [
+        "EBS",
+        "SSE",
+        "EC2"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "with physical access to EBS (Elastic Block Store) storage",
+      "threatAction": "view or modify the contents on the disk",
+      "impactedGoal": [
+        "confidentiality",
+        "integrity"
+      ],
+      "impactedAssets": [
+        "data within the EBS volume"
+      ],
+      "statement": "A threat actor with physical access to EBS (Elastic Block Store) storage can view or modify the contents on the disk, resulting in reduced confidentiality and/or integrity of data within the EBS volume"
+    },
+    {
+      "id": "eb82eea2-d949-4fd4-b5d2-1516b9c977bb",
+      "numericId": 11,
+      "displayOrder": 11,
+      "tags": [
+        "Cognito"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who has discovered a prototype endpoint with Cognito authenticated logins",
+      "threatAction": "perform a dictionary or brute force attack to authenticate as an authorized Cognito user",
+      "threatImpact": "the actor being able to do anything the associated Cognito user is authorised to do",
+      "impactedGoal": [],
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor who has discovered a prototype endpoint with Cognito authenticated logins can perform a dictionary or brute force attack to authenticate as an authorized Cognito user, which leads to the actor being able to do anything the associated Cognito user is authorised to do, negatively impacting this prototype"
+    },
+    {
+      "id": "ae94934d-1eda-4be0-befd-1e5c75cda4e2",
+      "numericId": 10,
+      "displayOrder": 10,
+      "tags": [
+        "Cognito"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who has discovered a prototype endpoint with Cognito authenticated logins",
+      "threatAction": "perform any unauthenticated actions allowed by the Cognito user pool configuration",
+      "threatImpact": "reconnaissance and intrusion activities being performed against the exposed attack surface",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor who has discovered a prototype endpoint with Cognito authenticated logins can perform any unauthenticated actions allowed by the Cognito user pool configuration, which leads to reconnaissance and intrusion activities being performed against the exposed attack surface, negatively impacting this prototype"
+    },
+    {
+      "id": "0837eafd-540f-4a08-a602-a577d6dcdbc0",
+      "numericId": 9,
+      "displayOrder": 9,
+      "metadata": [],
+      "tags": [
+        "Cognito"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is able brute force, or has knowledge of valid Amazon Cognito usernames and passwords",
+      "threatAction": "spoof an authenticated user",
+      "threatImpact": "the actor being able to do anything the user can do",
+      "impactedGoal": [],
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "A threat actor who is able brute force, or has knowledge of valid Amazon Cognito usernames and passwords can spoof an authenticated user, which leads to the actor being able to do anything the user can do, negatively impacting this prototype"
+    },
+    {
+      "id": "36547ec4-c4d6-487d-8fdf-83cb2975473e",
+      "numericId": 8,
+      "displayOrder": 8,
+      "tags": [
+        "Cognito"
+      ],
+      "threatSource": "external threat actor",
+      "prerequisites": "with valid user credentials",
+      "threatAction": "authenticate as a the valid user from a geo-location not associated with the valid users established baseline",
+      "threatImpact": "the actor being able to do anything the user can do",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "An external threat actor with valid user credentials can authenticate as a the valid user from a geo-location not associated with the valid users established baseline, which leads to the actor being able to do anything the user can do, negatively impacting this prototype"
+    },
+    {
+      "id": "3b6b28ec-be93-41c1-b93c-8df4411a821a",
+      "numericId": 7,
+      "displayOrder": 7,
+      "tags": [
+        "Cognito"
+      ],
+      "threatSource": "external threat actor",
+      "prerequisites": "with access to a compromised credential list (e.g. purchased from the dark web)",
+      "threatAction": "perform credential stuffing against a valid Cognito user in the pool that has re-used a password present in the compromised list",
+      "threatImpact": "the actor being able to do anything the user can do",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "An external threat actor with access to a compromised credential list (e.g. purchased from the dark web) can perform credential stuffing against a valid Cognito user in the pool that has re-used a password present in the compromised list, which leads to the actor being able to do anything the user can do, negatively impacting this prototype"
+    },
+    {
+      "id": "3baec34a-5ed0-459d-90d9-9e5497e29751",
+      "numericId": 6,
+      "displayOrder": 6,
+      "tags": [
+        "CloudFront"
+      ],
+      "threatSource": "external threat actor",
+      "prerequisites": "with a network path to the CloudFront Distribution",
+      "threatAction": "make arbitrary web requests that are either not explicitly allowed, blocked or counted",
+      "threatImpact": "them perform reconnaissance and intrusion activities against the content served by the CloudFront Distribution",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "An external threat actor with a network path to the CloudFront Distribution can make arbitrary web requests that are either not explicitly allowed, blocked or counted, which leads to them perform reconnaissance and intrusion activities against the content served by the CloudFront Distribution, negatively impacting this prototype"
+    },
+    {
+      "id": "d4378c9b-e680-41c1-8cc2-136e124461dd",
+      "numericId": 5,
+      "displayOrder": 5,
+      "tags": [
+        "CloudFront"
+      ],
+      "threatSource": "external threat actor",
+      "threatAction": "bypass the CloudFront Distribution and associated controls (e.g. Geo-blocking)",
+      "threatImpact": "direct access to static assets hosted on the Amazon S3 Origin",
+      "impactedAssets": [
+        "assets hosted on the S3 Origin for this prototype"
+      ],
+      "statement": "An external threat actor can bypass the CloudFront Distribution and associated controls (e.g. Geo-blocking), which leads to direct access to static assets hosted on the Amazon S3 Origin, negatively impacting assets hosted on the S3 Origin for this prototype"
+    },
+    {
+      "id": "c7d756f0-0576-4644-a9b3-afea5bd52a7c",
+      "numericId": 4,
+      "displayOrder": 4,
+      "tags": [
+        "CloudFront"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is in a person-in-the-middle position between CloudFront Distribution and the origin",
+      "threatAction": "take advantage of a vulnerability in an older/depreciated SSL/TLS protocol",
+      "threatImpact": "them being able manipulate view or modify the content from the origin and served by the CloudFront Distribution",
+      "impactedGoal": [],
+      "impactedAssets": [],
+      "statement": "A threat actor who is in a person-in-the-middle position between CloudFront Distribution and the origin can take advantage of a vulnerability in an older/depreciated SSL/TLS protocol, which leads to them being able manipulate view or modify the content from the origin and served by the CloudFront Distribution"
+    },
+    {
+      "id": "8cde9550-4aac-4792-851f-e6ac01b3ae92",
+      "numericId": 3,
+      "displayOrder": 3,
+      "metadata": [
+        {
+          "key": "STRIDE",
+          "value": [
+            "T",
+            "I"
+          ]
+        }
+      ],
+      "tags": [
+        "CloudFront"
+      ],
+      "threatSource": "threat actor",
+      "prerequisites": "who is in a person-in-the-middle position between the user and the CloudFront Distribution",
+      "threatAction": "take advantage of a vulnerability in an older/depreciated SSL/TLS protocol",
+      "threatImpact": "them being able manipulate view or modify the content served by the CloudFront Distribution",
+      "impactedGoal": [],
+      "impactedAssets": [],
+      "statement": "A threat actor who is in a person-in-the-middle position between the user and the CloudFront Distribution can take advantage of a vulnerability in an older/depreciated SSL/TLS protocol, which leads to them being able manipulate view or modify the content served by the CloudFront Distribution"
+    },
+    {
+      "id": "8c9cd385-7a3d-486d-90fc-5b9f3b28a04a",
+      "numericId": 2,
+      "displayOrder": 2,
+      "tags": [
+        "CloudFront"
+      ],
+      "threatSource": "external threat actor",
+      "threatAction": "discover prototype web assets that are exposed via CloudFront distributions",
+      "threatImpact": "reconnaissance and intrusion activities being performed against the exposed attack surface",
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "An external threat actor can discover prototype web assets that are exposed via CloudFront distributions, which leads to reconnaissance and intrusion activities being performed against the exposed attack surface, negatively impacting this prototype"
+    },
+    {
+      "id": "2d370353-bc79-43a7-8e92-68d0850a13d0",
+      "numericId": 1,
+      "displayOrder": 1,
+      "metadata": [],
+      "tags": [
+        "API Gateway"
+      ],
+      "threatSource": "external threat actor",
+      "prerequisites": "with a network path to the API",
+      "threatAction": "make unauthenticated calls to the API",
+      "threatImpact": "",
+      "impactedGoal": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "impactedAssets": [
+        "this prototype"
+      ],
+      "statement": "An external threat actor with a network path to the API can make unauthenticated calls to the API, resulting in reduced confidentiality, integrity and/or availability of this prototype"
+    }
+  ]
+}

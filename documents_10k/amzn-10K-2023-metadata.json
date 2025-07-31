@@ -1,0 +1,122 @@
+{
+  "id": "578da6c8-999d-48bc-ae83-48499a14f318",
+  "mode": "ADD",
+  "fields": [
+    {
+      "name": "file_name_s",
+      "value": "amzn-10K-2023"
+    },
+    {
+      "name": "file_type_s",
+      "value": "10-K"
+    },
+    {
+      "name": "filer_name_s",
+      "value": "Amazon Inc"
+    },
+    {
+      "name": "filer_cik_id",
+      "value": "0001060822"
+    },
+    {
+      "name": "fiscal_year_end_d",
+      "value": "Dec 30 2023"
+    },
+    {
+      "name": "filing_date_d",
+      "value": "Feb 27 2024"
+    },
+    {
+      "name": "report_period_d",
+      "value": "Dec 20 2023"
+    },
+    {
+      "name": "sic_id",
+      "value": "2300"
+    },
+    {
+      "name": "state_of_incorporation_s",
+      "value": "DE"
+    },
+    {
+      "name": "state_location_s",
+      "value": "GA"
+    },
+    {
+      "name": "naics_id",
+      "value": "315200"
+    },
+    {
+      "name": "document_type_s",
+      "value": "10-K"
+    },
+    {
+      "name": "conformed_period_of_report_d",
+      "value": "Dec 30 2023"
+    },
+    {
+      "name": "filed_as_of_date_d",
+      "value": "Feb 27 2024"
+    },
+    {
+      "name": "date_as_of_change_d",
+      "value": "Dec 30 2023"
+    },
+    {
+      "name": "effectiveness_date_d",
+      "value": "Feb 27 2024"
+    },
+    {
+      "name": "filer_company_type_id",
+      "value": "Non-Accelerated Filer"
+    },
+    {
+      "name": "exchange_id",
+      "value": "NYSE"
+    },
+    {
+      "name": "entityRegistrantName_s",
+      "value": "Amazon Inc"
+    },
+    {
+      "name": "entity_central_index_key_id",
+      "value": "0001060822"
+    },
+    {
+      "name": "standard_industrial_classification_id",
+      "value": "2300"
+    },
+    {
+      "name": "state_or_country_of_incorporation_s",
+      "value": "DE"
+    },
+    {
+      "name": "form_type_s",
+      "value": "10-K"
+    },
+    {
+      "name": "fiscal_year_focus_id",
+      "value": "2023"
+    },
+    {
+      "name": "current_fiscal_year_end_date_d",
+      "value": "Dec 30 2023"
+    },
+    {
+      "name": "document_period_end_date_d",
+      "value": "Dec 30 2023"
+    },
+    {
+      "name": "amendment_flag_s",
+      "value": "false"
+    },
+    {
+      "name": "document_creation_date_t",
+      "value": "Feb 27 2024 08:28:41"
+    },
+    {
+      "name": "document_effective_date_t",
+      "value": "Feb 27 2024 08:28:41"
+    }
+  ]
+}

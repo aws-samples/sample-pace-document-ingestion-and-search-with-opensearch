@@ -1,0 +1,5 @@
+{
+  "APP_NAME": "os",
+  "SONAR_HOST_URL": "https://www.dev.sonar.qube.aws-prototyping.cloud",
+  "SONAR_PROJECT_KEY": "gsopensearch"
+}

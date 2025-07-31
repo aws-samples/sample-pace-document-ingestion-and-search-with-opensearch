@@ -1,0 +1,5 @@
+boto3
+python-magic
+beautifulsoup4
+defusedxml
+botocore

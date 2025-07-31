@@ -1,0 +1,53 @@
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: MIT-0
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this
+ * software and associated documentation files (the "Software"), to deal in the Software
+ * without restriction, including without limitation the rights to use, copy, modify,
+ * merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+ * PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+import * as cdk from "aws-cdk-lib";
+import { Construct } from "constructs";
+
+import { Wafv2BasicConstruct, WafV2Scope } from "./constructs/wafv2-basic-construct";
+import {AppConfig} from "./utils/config";
+
+export interface CfWafStackProps extends cdk.StackProps {
+    readonly config: AppConfig;
+}
+export class CfWafStack extends cdk.Stack {
+    /**
+     * Name of the WafArn SSM parameter
+     */
+    public ssmWafArnParameterName: string;
+
+    constructor(scope: Construct, id: string, props: CfWafStackProps) {
+        super(scope, id, props);
+
+        // ssm parameter name must be unique in a region
+        const ssmPrefix = `${props.config.appName}/${props.config.envName}`
+        this.ssmWafArnParameterName = `/${ssmPrefix}/waf/arn`;
+
+        // requires us-east-1 for deployment to work due to limitations with the service.
+        // for deployments outside of us-east-1 deploy waf separately
+        const wafv2CF = new Wafv2BasicConstruct(this, "Wafv2CF", {
+            wafScope: WafV2Scope.CLOUDFRONT,
+        });
+
+        new cdk.aws_ssm.StringParameter(this, "waf_acl_arn", {
+            parameterName: this.ssmWafArnParameterName,
+            description: "WAF ACL ARN",
+            stringValue: wafv2CF.webacl.attrArn,
+        });
+    }
+}
