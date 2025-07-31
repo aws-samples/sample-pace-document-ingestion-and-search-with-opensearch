@@ -49,9 +49,9 @@ Where do you want to store remote environment variables? #? 3
 #The AWS CDK needs to be bootstrapped once per AWS account.
 Do you want to run "cdk bootstrap" (y/n)? y
 
-Enter a value for HF_MODEL_IDS: model_id_1 model_id_2
+Enter a value for HF_MODEL_IDS: BAAI/bge-large-en-v1.5 thenlper/gte-large
 
-Enter a value for COHERE_RERANK_MODEL_ID: rerank_id_1
+Enter a value for COHERE_RERANK_MODEL_ID: rerank-multilingual-v2.0
 ```
 
 A successful setup should complete with the following message
@@ -475,8 +475,6 @@ PUT _plugins/_security/api/rolesmapping/investment_banking_role
 
 Replace the X's with the ARN of the IAM role that is associated with the Investment Banking User Group. 
 
-![IB Group IAM Role ARN](/static/security/role_arn.png)
-
 2. Press the run button. 
 
 #### **Testing Queries**
@@ -494,7 +492,7 @@ GET /10-k/_search
   "query": {
     "match": {
       "content_text": {
-        "query": "Melinta License Agreement"
+        "query": "Amazon Web Services impact in 2024"
       }
     }
   }
@@ -502,8 +500,6 @@ GET /10-k/_search
 ```
 
 Please review the results of the query. 
-
-![Admin Query Results](/static/security/admin_query.png)
 
 2. Now, please log out of the admin user and log in as the investment banking user, utilizing the credentials you created at the start. 
 
@@ -520,7 +516,7 @@ GET /10-k/_search
   "query": {
     "match": {
       "content_text": {
-        "query": "Melinta License Agreement"
+        "query": "Amazon Web Services impact in 2024"
       }
     }
   }
